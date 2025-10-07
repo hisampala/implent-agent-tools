@@ -1,0 +1,284 @@
+# ==============================================
+# Red Team Lab Environment - .gitignore
+# ==============================================
+
+# ==================== Go ====================
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+implant_lab
+lab_agent
+main
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Dependency directories
+vendor/
+
+# Go workspace file
+go.work
+
+# ==================== Certificates & Keys ====================
+# Private keys and certificates (SECURITY CRITICAL)
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*-key.pem
+*.srl
+
+# Keep example/template certificates only
+!certs/README.md
+!certs/example.pem
+
+# CA files
+ca-key.pem
+ca.pem
+ca.srl
+
+# ==================== Reports & Logs ====================
+# Agent reports (contain sensitive system info)
+agent-reports/
+agent-logs/
+implant-reports/
+server-logs/
+
+# Keep directory structure but ignore contents
+!agent-reports/.gitkeep
+!agent-logs/.gitkeep
+!implant-reports/.gitkeep
+!server-logs/.gitkeep
+
+# Log files
+*.log
+*.logs
+logs/
+
+# ==================== Docker ====================
+# Docker volumes and data
+docker-data/
+.docker/
+
+# Docker override files
+docker-compose.override.yml
+docker-compose.override.yaml
+
+# Environment files with secrets
+.env
+.env.local
+.env.production
+.env.staging
+
+# ==================== Temporary & Build ====================
+# Temporary files
+tmp/
+temp/
+.tmp/
+*.tmp
+*.temp
+
+# Build artifacts
+build/
+dist/
+bin/
+
+# Backup files
+*.bak
+*.backup
+*.orig
+*~
+
+# ==================== IDE & Editors ====================
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# JetBrains IDEs
+.idea/
+*.swp
+*.swo
+
+# Vim
+*.swp
+*.swo
+*.swn
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# Sublime Text
+*.tmlanguage.cache
+*.tmPreferences.cache
+*.stTheme.cache
+*.sublime-workspace
+*.sublime-project
+
+# ==================== macOS ====================
+# General
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Icon must end with two \r
+Icon
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# ==================== Linux ====================
+*~
+
+# temporary files which can be created if a process still has a handle open of a deleted file
+.fuse_hidden*
+
+# KDE directory preferences
+.directory
+
+# Linux trash folder which might appear on any partition or disk
+.Trash-*
+
+# .nfs files are created when an open file is removed but is still being accessed
+.nfs*
+
+# ==================== Windows ====================
+# Windows thumbnail cache files
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+
+# Dump file
+*.stackdump
+
+# Folder config file
+[Dd]esktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+# Windows Installer files
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# Windows shortcuts
+*.lnk
+
+# ==================== Security & Sensitive Data ====================
+# Sensitive configuration files
+config.json
+secrets.json
+credentials.json
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Memory dumps
+*.dmp
+*.dump
+core
+
+# Process dumps
+crash.txt
+crash.log
+
+# ==================== Testing & Development ====================
+# Test results
+test-results/
+coverage.html
+coverage.out
+
+# Benchmark results
+*.bench
+
+# Profiling data
+*.prof
+*.pprof
+
+# Debug files
+debug.log
+debug.txt
+
+# ==================== Documentation ====================
+# Generated documentation
+docs/build/
+docs/_build/
+
+# ==================== Specific to this project ====================
+# Old/backup directories
+implent-agent/
+old-*/
+backup-*/
+
+# Runtime data
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# Compiled binary addons (https://nodejs.org/api/addons.html)
+build/Release
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# ==================== Custom ignores ====================
+# Add your custom ignores here
+# example: my-secret-file.txt
+
+# ==================== Keep these files ====================
+# Force include important files even if matched above
+!Makefile
+!README.md
+!LICENSE
+!.gitignore
+!docker-compose.yml
+!setup.sh

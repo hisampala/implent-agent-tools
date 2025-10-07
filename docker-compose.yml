@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  # Lab Agent Server - รับข้อมูลจาก implants
+  lab-agent:
+    build:
+      context: ./agent
+      dockerfile: Dockerfile
+    container_name: lab-agent
+    networks:
+      - lab-network
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./shared-certs:/app/certs:ro
+      - ./agent-logs:/app/server-logs
+    environment:
+      - SERVER_PORT=8443
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "8443"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Lab Implant - ส่งข้อมูลไปยัง agent
+  lab-implant:
+    build:
+      context: ./implant
+      dockerfile: Dockerfile
+    container_name: lab-implant
+    networks:
+      - lab-network
+    volumes:
+      - ./shared-certs:/app/certs:ro
+      - ./implant-reports:/app/lab_reports
+    environment:
+      - LAB_SERVER=lab-agent:8443
+      - MAX_RUNTIME=600s
+      - HEARTBEAT=30s
+    depends_on:
+      lab-agent:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Additional implant for multi-implant testing
+  lab-implant-2:
+    build:
+      context: ./implant
+      dockerfile: Dockerfile  
+    container_name: lab-implant-2
+    networks:
+      - lab-network
+    volumes:
+      - ./shared-certs:/app/certs:ro
+      - ./implant-reports-2:/app/lab_reports
+    environment:
+      - LAB_SERVER=lab-agent:8443
+      - MAX_RUNTIME=600s
+      - HEARTBEAT=45s  # Different heartbeat for testing
+    depends_on:
+      lab-agent:
+        condition: service_healthy
+    restart: unless-stopped
+    profiles:
+      - multi-implant
+
+networks:
+  lab-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.100.0/24
+
+volumes:
+  shared-certs:
+  agent-logs:
+  implant-reports:
+  implant-reports-2:
